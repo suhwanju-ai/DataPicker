@@ -50,7 +50,7 @@ React/Vue/Angular 기반 SPA, 무한 스크롤, Ajax 동적 로딩, Shadow DOM �
 └─────────────────┼────────────────────────────┼──────────────┘
                   │ HTTP                        │ HTTP
           ┌───────▼────────────────────────────▼───┐
-          │          FastAPI Backend (:8000)         │
+          │          FastAPI Backend (:8002)         │
           │          backend/main.py                 │
           └───────────────┬────────────────────────┘
                           │ SQLAlchemy
@@ -123,7 +123,7 @@ chrome-extension/
 │   ├── 04_Database_Schema.md     # DB 스키마
 │   └── 05_Deployment_Guide.md    # 배포·운영 가이드
 └── backend/
-    ├── main.py              # FastAPI 서버 (:8000)
+    ├── main.py              # FastAPI 서버 (:8002)
     ├── migrate_v2.py        # DB 마이그레이션 스크립트
     ├── test_v2_api.py       # API 통합 테스트
     ├── requirements.txt     # Python 의존성
@@ -267,16 +267,6 @@ chrome-extension/
 cd chrome-extension/backend
 python test_v2_api.py
 ```
-
----
-
-## 향후 로드맵
-
-- [ ] AI 자동 카테고리 분류 (Claude API)
-- [ ] 자동 수집 규칙 + 스케줄러
-- [ ] 이미지 저장 (img src + alt)
-- [ ] 클라우드 동기화
-- [ ] PostgreSQL 마이그레이션
 
 ---
 
