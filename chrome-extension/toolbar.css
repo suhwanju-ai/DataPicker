@@ -1,0 +1,345 @@
+/* ============================================================
+   DataPicker v2.0 — Content Script Styles
+   ============================================================ */
+
+/* 플로팅 툴바 */
+#datapicker-toolbar {
+  position: fixed;
+  z-index: 2147483646;
+  display: none;
+  transition: opacity 0.15s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 인스펙터 오버레이 (core.js에서 동적 생성) */
+#dp-inspect-overlay, #dp-inspect-label {
+  pointer-events: none !important;
+}
+
+/* 메모 컨테이너 */
+#dp-memo-container {
+  position: fixed;
+  z-index: 2147483646;
+  display: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 토스트 알림 */
+#datapicker-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483646;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #fff;
+  display: none;
+  max-width: 320px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  animation: dpFadeIn 0.2s ease;
+}
+
+/* Wait-for 진행 바 */
+#datapicker-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  width: 100%;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ============================================================
+   애니메이션
+   ============================================================ */
+@keyframes dpFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dpFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes dpProgress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ============================================================
+   툴바 내부 버튼 리셋 (사이트 CSS 간섭 방지)
+   ============================================================ */
+#datapicker-toolbar button,
+#datapicker-toolbar select,
+#dp-memo-container button,
+#dp-memo-container textarea {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: none;
+  outline: none;
+}
+
+#datapicker-toolbar button:hover,
+#dp-memo-container button:hover {
+  filter: brightness(1.1);
+}
+
+#datapicker-toolbar button:active,
+#dp-memo-container button:active {
+  filter: brightness(0.95);
+  transform: scale(0.98);
+}
+
+/* 선택된 요소 배지 (fixed position, core.js에서 생성) */
+.dp-picked-badge {
+  pointer-events: none !important;
+}
+
+/* ============================================================
+   수집 패널 (인스펙터 모드)
+   ============================================================ */
+#dp-collector-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483646;
+  width: 320px;
+  max-height: calc(100vh - 32px);
+  background: #0f172a;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  color: #e2e8f0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.dp-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+.dp-panel-title {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dp-panel-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 8px;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dp-panel-select {
+  background: #334155;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  cursor: pointer;
+  outline: none;
+}
+
+.dp-panel-icon-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: #64748b;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.dp-panel-icon-btn:hover {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+#dp-panel-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dp-panel-hint {
+  text-align: center;
+  color: #475569;
+  padding: 32px 16px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.dp-panel-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+  padding: 6px;
+}
+.dp-panel-list::-webkit-scrollbar { width: 4px; }
+.dp-panel-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+.dp-panel-item {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.dp-panel-item:hover {
+  border-color: #6366f1;
+}
+
+.dp-panel-item-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.dp-panel-item-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6366f1;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.dp-panel-item-tag {
+  font-family: monospace;
+  font-size: 10px;
+  color: #64748b;
+  background: #0f172a;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.dp-panel-item-remove {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #475569;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 3px;
+  line-height: 1;
+  border-radius: 3px;
+  transition: color 0.15s;
+}
+.dp-panel-item-remove:hover {
+  color: #ef4444;
+}
+
+.dp-panel-item-text {
+  font-size: 11px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  word-break: break-all;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.dp-panel-item-meta {
+  font-size: 10px;
+  color: #475569;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dp-panel-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #334155;
+  background: #1e293b;
+  flex-shrink: 0;
+}
+
+.dp-panel-btn-primary {
+  flex: 1;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.dp-panel-btn-primary:hover { opacity: 0.85; }
+.dp-panel-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dp-panel-btn-secondary {
+  background: #334155;
+  color: #94a3b8;
+  border: 1px solid #475569;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.dp-panel-btn-secondary:hover { opacity: 0.85; }
+
+/* (배지와 선택 표시는 core.js에서 인라인 스타일로 처리) */
+
+/* 패널 내부 버튼/셀렉트 리셋 */
+#dp-collector-panel button,
+#dp-collector-panel select {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: none;
+  outline: none;
+}

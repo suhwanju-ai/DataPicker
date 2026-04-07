@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "DataPicker",
+  "version": "2.0.0",
+  "description": "정적·동적 웹 환경 통합 선택형 데이터 수집 시스템",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "contextMenus",
+    "scripting",
+    "notifications",
+    "alarms",
+    "webNavigation"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dynamic.js", "core.js"],
+      "css": ["toolbar.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard/index.html", "dashboard/dashboard.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

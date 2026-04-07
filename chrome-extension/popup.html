@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px; min-height: 400px;
+      background: #0f172a; color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px; padding: 16px;
+    }
+    .header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .header h1 { font-size: 16px; font-weight: 700; color: #6366f1; }
+    .header .version { font-size: 10px; color: #64748b; }
+    .stats {
+      display: flex; gap: 12px; margin-bottom: 14px;
+    }
+    .stat-box {
+      flex: 1; background: #1e293b; border-radius: 8px;
+      padding: 10px; text-align: center;
+      border: 1px solid #334155;
+    }
+    .stat-value { font-size: 22px; font-weight: 700; color: #6366f1; }
+    .stat-label { font-size: 10px; color: #64748b; margin-top: 2px; }
+    .btn {
+      width: 100%; padding: 9px; border: none; border-radius: 8px;
+      font-size: 12px; cursor: pointer; margin-bottom: 8px;
+      font-weight: 600; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: #6366f1; color: #fff; }
+    .btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn-pick { background: #f59e0b; color: #000; }
+    .btn-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .btn-row .btn { margin-bottom: 0; }
+    .section-title {
+      font-size: 12px; font-weight: 700; color: #94a3b8;
+      margin-top: 14px; margin-bottom: 8px;
+      padding-top: 10px; border-top: 1px solid #1e293b;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dp-input {
+      width: 100%; background: #1e293b; color: #e2e8f0;
+      border: 1px solid #334155; border-radius: 6px;
+      padding: 7px 10px; font-size: 12px; outline: none;
+      margin-bottom: 6px;
+    }
+    .dp-input:focus { border-color: #6366f1; }
+    .dp-input::placeholder { color: #475569; }
+    .dp-select-sm {
+      background: #1e293b; color: #e2e8f0;
+      border: 1px solid #334155; border-radius: 6px;
+      padding: 5px 8px; font-size: 11px; outline: none;
+      cursor: pointer;
+    }
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #1e293b; border-radius: 8px; padding: 10px 12px;
+      margin-bottom: 8px; border: 1px solid #334155;
+    }
+    .toggle { position: relative; width: 38px; height: 20px; cursor: pointer; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0; background: #334155;
+      border-radius: 20px; transition: 0.2s;
+    }
+    .toggle-slider::before {
+      content: ''; position: absolute; width: 16px; height: 16px;
+      left: 2px; top: 2px; background: #94a3b8;
+      border-radius: 50%; transition: 0.2s;
+    }
+    .toggle input:checked + .toggle-slider { background: #6366f1; }
+    .toggle input:checked + .toggle-slider::before {
+      transform: translateX(18px); background: #fff;
+    }
+    .recent-list { margin-top: 8px; }
+    .recent-item {
+      background: #1e293b; border-radius: 6px; padding: 8px 10px;
+      margin-bottom: 6px; border: 1px solid #334155; font-size: 11px;
+    }
+    .recent-item .text { color: #e2e8f0; margin-bottom: 3px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
+    .recent-item .meta { color: #64748b; font-size: 10px; }
+    .category-badge {
+      display: inline-block; padding: 1px 6px; border-radius: 4px;
+      font-size: 9px; font-weight: 600; margin-right: 4px;
+    }
+    .queue-badge {
+      background: #f59e0b; color: #000; font-size: 9px;
+      padding: 1px 6px; border-radius: 10px; font-weight: 600;
+    }
+    .sel-item {
+      padding: 7px 10px; cursor: pointer; border-bottom: 1px solid #1e293b;
+      transition: background 0.1s;
+    }
+    .sel-item:last-child { border-bottom: none; }
+    .sel-item:hover { background: #1e293b; }
+    .sel-item.active { background: #6366f120; border-left: 2px solid #6366f1; }
+    .sel-item .sel-label {
+      font-family: monospace; font-size: 11px; color: #a5b4fc;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sel-item .sel-preview {
+      font-size: 10px; color: #64748b; margin-top: 2px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sel-item .sel-meta {
+      display: flex; gap: 6px; margin-top: 2px;
+    }
+    .sel-item .sel-tag {
+      font-size: 9px; color: #475569; background: #1e293b;
+      padding: 0 4px; border-radius: 3px;
+    }
+    .sel-item .sel-count {
+      font-size: 9px; color: #475569;
+    }
+    #selector-list::-webkit-scrollbar { width: 4px; }
+    #selector-list::-webkit-scrollbar-track { background: transparent; }
+    #selector-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎯 DataPicker</h1>
+    <span class="version">v2.0</span>
+    <span id="queue-badge" class="queue-badge" style="display:none;margin-left:auto;"></span>
+  </div>
+
+  <!-- 통계 -->
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-value" id="stat-total">-</div>
+      <div class="stat-label">전체</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="stat-today">-</div>
+      <div class="stat-label">오늘</div>
+    </div>
+  </div>
+
+  <!-- 액션 버튼 -->
+  <button class="btn btn-pick" id="btn-pick">🎯 요소 선택 모드</button>
+  <div class="btn-row">
+    <button class="btn btn-secondary" id="btn-dashboard">📊 데이터 보기</button>
+    <button class="btn btn-secondary" id="btn-csv">📥 CSV</button>
+  </div>
+
+  <!-- 최근 저장 -->
+  <div class="section-title">최근 저장</div>
+  <div id="recent-list" class="recent-list">
+    <div style="color:#475569;font-size:11px;text-align:center;padding:16px;">로딩 중...</div>
+  </div>
+
+  <!-- 동적 수집 섹션 -->
+  <div class="section-title">⚡ 동적 수집</div>
+
+  <!-- Wait-for 모드 -->
+  <div style="margin-bottom:10px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <div style="font-size:11px;color:#94a3b8;">요소 대기 모드</div>
+      <button id="btn-scan-refresh" style="background:none;border:1px solid #334155;color:#64748b;
+        font-size:10px;padding:2px 8px;border-radius:4px;cursor:pointer;" title="새로고침">↻ 스캔</button>
+    </div>
+
+    <!-- 선택된 셀렉터 표시 -->
+    <div id="selected-selector" style="display:none;background:#6366f120;border:1px solid #6366f1;
+      border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:11px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span id="selected-selector-text" style="color:#a5b4fc;font-family:monospace;
+          overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px;"></span>
+        <button id="btn-clear-selector" style="background:none;border:none;color:#64748b;
+          cursor:pointer;font-size:14px;line-height:1;padding:0 2px;">&times;</button>
+      </div>
+    </div>
+
+    <!-- 검색 필터 -->
+    <input id="selector-search" type="text" placeholder="셀렉터 또는 텍스트 검색..." class="dp-input" />
+
+    <!-- 셀렉터 목록 -->
+    <div id="selector-list" style="max-height:180px;overflow-y:auto;border:1px solid #334155;
+      border-radius:6px;background:#0f172a;margin-bottom:6px;">
+      <div style="color:#475569;font-size:11px;text-align:center;padding:20px;">
+        페이지 스캔 중...
+      </div>
+    </div>
+
+    <!-- 옵션 -->
+    <div style="display:flex;gap:6px;align-items:center;">
+      <select id="wait-timeout" class="dp-select-sm">
+        <option value="5">5초</option>
+        <option value="10" selected>10초</option>
+        <option value="30">30초</option>
+      </select>
+      <select id="wait-category" class="dp-select-sm">
+        <option>일반</option><option>가격</option>
+        <option>제품</option><option>뉴스</option><option>기타</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:3px;font-size:10px;color:#64748b;">
+        <input type="checkbox" id="wait-repeat"> 반복
+      </label>
+    </div>
+    <button class="btn btn-primary" id="btn-wait-start" style="margin-top:6px;" disabled>⏳ 대기 시작</button>
+    <input id="wait-selector" type="hidden" />
+  </div>
+
+  <!-- XHR 인터셉트 -->
+  <div class="setting-row">
+    <div>
+      <div style="font-size:12px;">XHR 인터셉트</div>
+      <div style="font-size:10px;color:#475569;">URL 패턴 설정 후 활성화</div>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-intercept">
+      <div class="toggle-slider"></div>
+    </label>
+  </div>
+  <input id="intercept-pattern" type="text"
+    placeholder="URL 패턴 (예: *api*/prices*)"
+    class="dp-input" style="display:none;" />
+
+  <script src="popup.js"></script>
+</body>
+</html>
